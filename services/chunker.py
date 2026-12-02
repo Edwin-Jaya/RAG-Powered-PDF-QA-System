@@ -1,5 +1,4 @@
 def chunk_text(text, chunk_size=500, overlap=50):
-    print("Start Chunking")
     words = text.split()
     chunks = []
     start = 0

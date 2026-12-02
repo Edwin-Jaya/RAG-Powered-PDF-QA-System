@@ -3,11 +3,8 @@ from .vectorstore import search
 from .llm_client import generate_answer
 
 def rag_answer(query: str):
-    print("Create Embeddings")
-    embeddings = embed_texts(query)
-    print("Searching Results")
-    results = search(embeddings)
-    print("Joining Context")
+    embeddings = embed_texts([f"search_query: {query}"])
+    results = search(embeddings[0])
     context = "\n".join([hit.payload["text"] for hit in results.points])
 
     final_prompt = f"""
@@ -17,5 +14,4 @@ def rag_answer(query: str):
 
     Question: {query}
     """
-    print("Generating Answers")
     return generate_answer(final_prompt, context)

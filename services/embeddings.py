@@ -1,13 +1,7 @@
-from openai import OpenAI
-from configs.settings import LM_STUDIO_URL, EMBED_MODEL
+from configs.settings import EMBED_MODEL
+from fastembed import TextEmbedding
 
-client = OpenAI(base_url=LM_STUDIO_URL, api_key="lm-studio")
+client = TextEmbedding(model_name=EMBED_MODEL) 
 
-def embed_texts(text, model=EMBED_MODEL):
-    print("Start Embed")
-    embedded = []
-    embeddings = client.embeddings.create(input=text, model=model).data
-    for index in range(0,len(embeddings)):
-        embedded.append(embeddings[index].embedding)
-    # print(len(embedded))
-    return embedded
+def embed_texts(text:list[str]) -> list[list[float]]:
+    return [vec.tolist() for vec in client.embed(text)]

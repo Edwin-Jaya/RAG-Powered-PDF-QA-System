@@ -387,7 +387,7 @@ with st.container():
             status_text.info("🧠 Creating embeddings...")
             progress_bar.progress(75)
             time.sleep(0.5)
-            embeddings = embed_texts(chunks)
+            embeddings = embed_texts([f"search_document: {c}" for c in chunks])
             
             status_text.info("💾 Storing in vector database...")
             create_collection()
