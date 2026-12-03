@@ -1,0 +1,12 @@
+.env
+.git
+.github
+.venv
+.vscode
+.fastembed_cache
+**/__pycache__
+**/*.pyc
+.pytest_cache
+.ruff_cache
+tests
+readme_assets

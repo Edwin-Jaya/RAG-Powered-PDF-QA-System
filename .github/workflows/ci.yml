@@ -12,9 +12,9 @@ jobs:
       # keep the embedding model in a known folder so it can be cached between runs
       FASTEMBED_CACHE_PATH: ${{ github.workspace }}/.fastembed_cache
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
@@ -26,7 +26,7 @@ jobs:
         run: ruff check .
 
       - name: Cache embedding model
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: .fastembed_cache
           key: fastembed-${{ hashFiles('configs/settings.py') }}
