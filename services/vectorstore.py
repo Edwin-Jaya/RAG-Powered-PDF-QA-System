@@ -1,37 +1,32 @@
 from qdrant_client import QdrantClient
 from qdrant_client.models import VectorParams, Distance, PointStruct
-from configs.settings import QDRANT_URL, QDRANT_API_KEY, COLLECTION_NAME, VECTOR_SIZE, TOP_K
+from configs.settings import QDRANT_URL, QDRANT_API_KEY, VECTOR_SIZE, TOP_K
 
-client = QdrantClient(
-    url=QDRANT_URL, 
-    api_key=QDRANT_API_KEY,
-)
+def get_qdrant_client()->QdrantClient:
+    if QDRANT_URL:
+        return QdrantClient(
+            url=QDRANT_URL, 
+            api_key=QDRANT_API_KEY,
+        )
+    return QdrantClient(":memory:")
 
-def create_collection():
-    client.recreate_collection(
-        collection_name=COLLECTION_NAME,
-        vectors_config=VectorParams(size=VECTOR_SIZE, distance=Distance.COSINE)
+def create_collection(client: QdrantClient, name: str):
+    if client.collection_exists(name):
+        client.delete_collection(name)
+    client.create_collection(
+        collection_name=name,
+        vectors_config=VectorParams(size=VECTOR_SIZE, distance=Distance.COSINE),
     )
 
-def upsert_embeddings(embeddings, texts):
-    points = []    
-    for i, (emb, text) in enumerate(zip(embeddings, texts)):
-        points.append(PointStruct(
-            id=i,
-            vector=emb,
-            payload={"text": text}
-        ))
-    client.upsert(
-        collection_name=COLLECTION_NAME,
-        points=points
-    )
+def upsert_embeddings(client: QdrantClient, name: str, embeddings, texts):
+    points = [
+        PointStruct(id=i, vector=emb, payload={"text": text})
+        for i, (emb, text) in enumerate(zip(embeddings, texts))
+    ]
+    client.upsert(collection_name=name, points=points)
 
 
-def search(query_embedding, top_k=TOP_K):    
-    res = client.query_points(
-        collection_name=COLLECTION_NAME,
-        query=query_embedding,
-        limit=top_k
-    )
-    
-    return res
+def search(client: QdrantClient, name: str, query_embedding, top_k: int = TOP_K):
+    return client.query_points(
+        collection_name=name, query=query_embedding, limit=top_k, with_payload=True
+    ).points

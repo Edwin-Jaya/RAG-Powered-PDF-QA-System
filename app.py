@@ -2,10 +2,12 @@ import streamlit as st
 from services.extractor import extract_text_from_pdf
 from services.chunker import chunk_text
 from services.embeddings import embed_texts
-from services.vectorstore import create_collection, upsert_embeddings
+from services.vectorstore import get_qdrant_client, create_collection, upsert_embeddings
 from services.rag_pipeline import rag_answer
+from configs.settings import LLM_API, COLLECTION_NAME
 import time
-from configs.settings import LLM_API
+import uuid
+
 
 # Page config
 st.set_page_config(
@@ -319,6 +321,9 @@ if "show_welcome_modal" not in st.session_state:
     st.session_state.show_welcome_modal = True
 if "processing" not in st.session_state:
     st.session_state.processing = False
+if "qdrant" not in st.session_state:
+    st.session_state.qdrant = get_qdrant_client()
+    st.session_state.collection = f"{COLLECTION_NAME}_{uuid.uuid4().hex[:8]}"
 
 # Welcome Modal using Streamlit dialog
 if st.session_state.show_welcome_modal:
@@ -398,8 +403,8 @@ with st.container():
             embeddings = embed_texts([f"search_document: {c}" for c in chunks])
             
             status_text.info("💾 Storing in vector database...")
-            create_collection()
-            upsert_embeddings(embeddings, chunks)
+            create_collection(st.session_state.qdrant, st.session_state.collection)
+            upsert_embeddings(st.session_state.qdrant, st.session_state.collection, embeddings, chunks)
             progress_bar.progress(100)
             time.sleep(0.3)
             
@@ -515,7 +520,7 @@ if st.session_state.pdf_processed:
         ''', unsafe_allow_html=True)
         
         # Generate response
-        answer = rag_answer(query)
+        answer = rag_answer(query, st.session_state.qdrant, st.session_state.collection)
         
         # Clear typing indicator
         typing_placeholder.empty()
