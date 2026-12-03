@@ -18,10 +18,10 @@ def create_collection(client: QdrantClient, name: str):
         vectors_config=VectorParams(size=VECTOR_SIZE, distance=Distance.COSINE),
     )
 
-def upsert_embeddings(client: QdrantClient, name: str, embeddings, texts):
+def upsert_embeddings(client, name, embeddings, chunks):
     points = [
-        PointStruct(id=i, vector=emb, payload={"text": text})
-        for i, (emb, text) in enumerate(zip(embeddings, texts))
+        PointStruct(id=i, vector=emb, payload={"text": c["text"], "page": c["page"]})
+        for i, (emb, c) in enumerate(zip(embeddings, chunks))
     ]
     client.upsert(collection_name=name, points=points)
 

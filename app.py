@@ -1,6 +1,6 @@
 import streamlit as st
-from services.extractor import extract_text_from_pdf
-from services.chunker import chunk_text
+from services.extractor import extract_pages, NoTextInPDFError
+from services.chunker import chunk_pages
 from services.embeddings import embed_texts
 from services.vectorstore import get_qdrant_client, create_collection, upsert_embeddings
 from services.rag_pipeline import rag_answer
@@ -388,19 +388,19 @@ with st.container():
             status_text.info("📄 Extracting text from PDF...")
             progress_bar.progress(25)
             time.sleep(0.5)
-            text = extract_text_from_pdf(uploaded)
+            pages = extract_pages(uploaded)
             
             status_text.info("✂️ Splitting into chunks...")
             progress_bar.progress(50)
             time.sleep(0.5)
-            chunks = chunk_text(text)
+            chunks = chunk_pages(pages)
             st.session_state.chunks = chunks
             
             # Embed
             status_text.info("🧠 Creating embeddings...")
             progress_bar.progress(75)
             time.sleep(0.5)
-            embeddings = embed_texts([f"search_document: {c}" for c in chunks])
+            embeddings = embed_texts([f"search_document: {c['text']}" for c in chunks])
             
             status_text.info("💾 Storing in vector database...")
             create_collection(st.session_state.qdrant, st.session_state.collection)
@@ -434,8 +434,8 @@ with st.container():
                 st.markdown(f'''
                 <div class="stats-card">
                     <div>
-                        <div class="stat-label">Characters</div>
-                        <div class="stat-value">{len(text):,}</div>
+                        <div class="stat-label">Pages</div>
+                        <div class="stat-value">{len(pages)}</div>
                     </div>
                     <div style="font-size: 1.5rem;">📝</div>
                 </div>
@@ -453,11 +453,17 @@ with st.container():
             
             st.balloons()
             
+        except NoTextInPDFError as e:
+            st.session_state.processing = False
+            progress_bar.empty()
+            status_text.empty()
+            st.warning(f"📄 {e}")
+        
         except Exception as e:
             st.session_state.processing = False
             progress_bar.empty()
             status_text.empty()
-            st.error(f"⚠️ Error processing PDF: {str(e)}")
+            st.error(f"⚠️ Error processing PDF: {e}")
     
     elif st.session_state.pdf_processed:
         st.markdown(f'''

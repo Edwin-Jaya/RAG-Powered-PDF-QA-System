@@ -1,9 +1,19 @@
 import pdfplumber
 
-def extract_text_from_pdf(file)->str:
-    text=""
+class NoTextInPDFError(ValueError):
+    """PDF has no extractable text (likely scanned images)."""
+
+
+def extract_pages(file) -> list[dict]:
+    pages = []
     with pdfplumber.open(file) as pdf:
-        for page in pdf.pages:
-            text += page.extract_text() or ""
-    
-    return text
+        for i, page in enumerate(pdf.pages, start=1):
+            text = (page.extract_text() or "").strip()
+            if text:
+                pages.append({"page": i, "text": text})
+    if not pages:
+        raise NoTextInPDFError(
+            "No text found in this PDF. It may be a scanned document; "
+            "try a PDF with selectable text."
+        )
+    return pages

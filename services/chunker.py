@@ -1,14 +1,19 @@
 from configs.settings import CHUNK_SIZE, CHUNK_OVERLAP
 
-def chunk_text(text, chunk_size=CHUNK_SIZE, overlap=CHUNK_OVERLAP):
+def chunk_text(text: str, chunk_size: int = CHUNK_SIZE, overlap: int = CHUNK_OVERLAP) -> list[str]:
+    if overlap >= chunk_size:
+        raise ValueError("overlap must be smaller than chunk_size")
     words = text.split()
-    chunks = []
-    start = 0
-    
-    while start < len(words):
-        end = start + chunk_size
-        chunk = " ".join(words[start:end])
-        chunks.append(chunk)
-        start = end - overlap
-    
-    return chunks
+    if not words:
+        return []
+    step = chunk_size - overlap
+    stop = max(len(words) - overlap, 1)
+    return [" ".join(words[i:i + chunk_size]) for i in range(0, stop, step)]
+
+def chunk_pages(pages: list[dict], chunk_size: int = CHUNK_SIZE, overlap: int = CHUNK_OVERLAP) -> list[dict]:
+    return [
+        {"page": p["page"], "text": chunk}
+        for p in pages
+        for chunk in chunk_text(p["text"], chunk_size, overlap)
+        if chunk.strip()
+    ]
