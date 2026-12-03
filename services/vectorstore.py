@@ -1,6 +1,6 @@
 from qdrant_client import QdrantClient
 from qdrant_client.models import VectorParams, Distance, PointStruct
-from configs.settings import QDRANT_URL, QDRANT_API_KEY, COLLECTION_NAME
+from configs.settings import QDRANT_URL, QDRANT_API_KEY, COLLECTION_NAME, VECTOR_SIZE, TOP_K
 
 client = QdrantClient(
     url=QDRANT_URL, 
@@ -10,7 +10,7 @@ client = QdrantClient(
 def create_collection():
     client.recreate_collection(
         collection_name=COLLECTION_NAME,
-        vectors_config=VectorParams(size=768, distance=Distance.COSINE)
+        vectors_config=VectorParams(size=VECTOR_SIZE, distance=Distance.COSINE)
     )
 
 def upsert_embeddings(embeddings, texts):
@@ -27,7 +27,7 @@ def upsert_embeddings(embeddings, texts):
     )
 
 
-def search(query_embedding, top_k=2):    
+def search(query_embedding, top_k=TOP_K):    
     res = client.query_points(
         collection_name=COLLECTION_NAME,
         query=query_embedding,

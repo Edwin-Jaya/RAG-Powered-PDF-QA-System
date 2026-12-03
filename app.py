@@ -5,6 +5,7 @@ from services.embeddings import embed_texts
 from services.vectorstore import create_collection, upsert_embeddings
 from services.rag_pipeline import rag_answer
 import time
+from configs.settings import LLM_API
 
 # Page config
 st.set_page_config(
@@ -14,6 +15,13 @@ st.set_page_config(
     initial_sidebar_state="collapsed"
 )
 
+if not LLM_API:
+    st.error(
+         "🔑 **Groq API key missing.** Set `LLM_API` in your `.env` file (local) "
+        "or in the Space's *Settings → Secrets* (Hugging Face)."
+    )
+    st.stop()
+    
 # Custom CSS for minimalist aesthetic with enhanced UI - NIGHT MODE
 st.markdown("""
 <style>

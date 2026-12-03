@@ -1,4 +1,6 @@
-def chunk_text(text, chunk_size=500, overlap=50):
+from configs.settings import CHUNK_SIZE, CHUNK_OVERLAP
+
+def chunk_text(text, chunk_size=CHUNK_SIZE, overlap=CHUNK_OVERLAP):
     words = text.split()
     chunks = []
     start = 0

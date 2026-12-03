@@ -1,8 +1,14 @@
 from groq import Groq
-from configs.settings import LLM_API
+from configs.settings import LLM_MODEL, require_llm_api
 
 
-client = Groq(api_key=LLM_API)
+_client = None
+
+def get_client(): 
+    global _client
+    if _client is None:
+        _client = Groq(api_key=require_llm_api())
+    return _client
 
 def generate_answer(prompt, context):
     sys_prompt = f"""
@@ -14,8 +20,8 @@ def generate_answer(prompt, context):
     Context: {context}
     """
     
-    completion = client.chat.completions.create(
-        model="openai/gpt-oss-20b",
+    completion = get_client().chat.completions.create(
+        model=LLM_MODEL,
         messages=[
             {
                 "role":"system",
