@@ -21,3 +21,9 @@ def test_sample_pdf_is_extractable(sample_pdf):
 
     assert len(pages) == 5
     assert "42.5 MPa" in pages[0]["text"]
+
+
+def test_unmapped_glyph_codes_are_removed(make_pdf):
+    pages = extract_pages(make_pdf(["Header (cid:350)(cid:341) text (cid:12) here."]))
+
+    assert pages[0]["text"] == "Header text here."

@@ -5,3 +5,8 @@ __pycache__/
 .vscode/
 .fastembed_cache/
 .streamlit/secrets.toml
+eval/results/*
+!eval/results/final.json
+
+# evaluation PDF is third-party: download it, see eval/README.md
+eval/docs/*.pdf

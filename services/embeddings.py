@@ -14,4 +14,5 @@ def get_model() -> TextEmbedding:
 
 
 def embed_texts(texts: list[str]) -> list[list[float]]:
-    return [vec.tolist() for vec in get_model().embed(texts)]
+    # fastembed's default batch (256) of 500-word chunks needs ~6 GB of RAM; small batches are as fast on CPU
+    return [vec.tolist() for vec in get_model().embed(texts, batch_size=8)]

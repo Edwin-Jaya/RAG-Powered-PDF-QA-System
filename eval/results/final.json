@@ -1,0 +1,940 @@
+{
+  "settings": {
+    "doc": "eval/docs/pride_and_prejudice.pdf",
+    "dataset": "eval/datasets/pride_and_prejudice.jsonl",
+    "chunk_size": 500,
+    "overlap": 50,
+    "top_k": 4,
+    "limit": null,
+    "retrieval_only": false,
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  "n_chunks": 375,
+  "retrieval": {
+    "hit@1": 0.27586206896551724,
+    "hit@3": 0.5517241379310345,
+    "hit@5": 0.6206896551724138,
+    "mrr": 0.43103448275862066,
+    "p50_ms": 27.2,
+    "p95_ms": 34.3,
+    "n": 29
+  },
+  "answers": {
+    "correct": 0.3448275862068966,
+    "faithful": 0.896551724137931,
+    "citation_precision": 0.6190476190476191,
+    "false_refusals": 0.3448275862068966,
+    "refusal_accuracy": 1.0,
+    "n_answerable": 29,
+    "n_unanswerable": 5
+  },
+  "rows": [
+    {
+      "id": "q01",
+      "question": "How much money a year is the new tenant of Netherfield said to earn when the news first reaches Mrs. Bennet?",
+      "answer": "Four or five thousand a year (Mr. Bingley).",
+      "pages": [
+        8
+      ],
+      "answerable": true,
+      "type": "single",
+      "retrieved_pages": [
+        7,
+        321,
+        45,
+        299,
+        32
+      ],
+      "latency_ms": 37.5,
+      "generated": "I don't know based on this document.",
+      "cited_pages": [],
+      "refused": true,
+      "judge": {
+        "faithful": 1,
+        "correct": 0,
+        "reason": "Answer only says it doesn't know, which is not contradicted by given excerpts, but it omits the key fact of four or five thousand a year."
+      }
+    },
+    {
+      "id": "q02",
+      "question": "What was rumoured about Mr. Darcy's wealth within minutes of him arriving at the first assembly?",
+      "answer": "That he had ten thousand a year.",
+      "pages": [
+        14
+      ],
+      "answerable": true,
+      "type": "single",
+      "retrieved_pages": [
+        80,
+        139,
+        170,
+        14,
+        82
+      ],
+      "latency_ms": 32.4,
+      "generated": "- Rumors spread within five minutes of Mr. Darcy’s entrance that he earned **ten thousand pounds a year** from his estate. (p. 14)",
+      "cited_pages": [
+        14
+      ],
+      "refused": false,
+      "judge": {
+        "faithful": 1,
+        "correct": 1,
+        "reason": "Answer matches the context and reference answer"
+      }
+    },
+    {
+      "id": "q03",
+      "question": "Why did Darcy refuse to dance with Elizabeth at the first ball?",
+      "answer": "He called her tolerable but not handsome enough to tempt him, and said he was in no mood to give consequence to young ladies slighted by other men.",
+      "pages": [
+        15,
+        16
+      ],
+      "answerable": true,
+      "type": "single",
+      "retrieved_pages": [
+        30,
+        15,
+        58,
+        93,
+        364
+      ],
+      "latency_ms": 27.1,
+      "generated": "- Darcy declined to dance with Elizabeth because he “detest[s] dancing unless he is particularly acquainted with his partner” (p. 15).",
+      "cited_pages": [
+        15
+      ],
+      "refused": false,
+      "judge": {
+        "faithful": 1,
+        "correct": 0,
+        "reason": "Answer cites a different reason than reference answer"
+      }
+    },
+    {
+      "id": "q04",
+      "question": "How large are the fortunes of Bingley's sisters?",
+      "answer": "Twenty thousand pounds.",
+      "pages": [
+        19
+      ],
+      "answerable": true,
+      "type": "single",
+      "retrieved_pages": [
+        40,
+        19,
+        8,
+        39,
+        141
+      ],
+      "latency_ms": 26.9,
+      "generated": "- Bingley’s sisters each have a fortune of **£20,000** (p. 19).",
+      "cited_pages": [
+        19
+      ],
+      "refused": false,
+      "judge": {
+        "faithful": 1,
+        "correct": 1,
+        "reason": "Answer matches the context and provides the key fact from the reference"
+      }
+    },
+    {
+      "id": "q05",
+      "question": "What is Mr. Bennet's yearly income from his property, and what legal problem affects it?",
+      "answer": "About two thousand a year, entailed in default of male heirs on a distant relation.",
+      "pages": [
+        32
+      ],
+      "answerable": true,
+      "type": "single",
+      "retrieved_pages": [
+        298,
+        32,
+        7,
+        299,
+        65
+      ],
+      "latency_ms": 30.4,
+      "generated": "- Mr. Bennet’s yearly income from his property is **£2,000** (p. 32).  \n- That income is **entailed**—in the absence of male heirs it passes to a distant relative (p. 32).",
+      "cited_pages": [
+        32
+      ],
+      "refused": false,
+      "judge": {
+        "faithful": 1,
+        "correct": 1,
+        "reason": "Answer matches the cited text and includes the key facts from the reference."
+      }
+    },
+    {
+      "id": "q06",
+      "question": "Why did Mrs. Bennet send Jane to Netherfield riding a horse instead of in the carriage?",
+      "answer": "Because it looked likely to rain, so Jane would have to stay the night.",
+      "pages": [
+        34,
+        35
+      ],
+      "answerable": true,
+      "type": "single",
+      "retrieved_pages": [
+        61,
+        35,
+        48,
+        105,
+        34
+      ],
+      "latency_ms": 31.0,
+      "generated": "- Mrs. Bennet had no carriage available because the horses were already engaged for other purposes, so Jane had to travel on horseback instead. (p. 35)",
+      "cited_pages": [
+        35
+      ],
+      "refused": false,
+      "judge": {
+        "faithful": 1,
+        "correct": 0,
+        "reason": "Answer matches context but omits reference's rain reason"
+      }
+    },
+    {
+      "id": "q07",
+      "question": "What did the Bingley sisters mock about Elizabeth's appearance after she walked to Netherfield?",
+      "answer": "Her petticoat was six inches deep in mud and she had walked three miles alone through the dirt.",
+      "pages": [
+        39
+      ],
+      "answerable": true,
+      "type": "single",
+      "retrieved_pages": [
+        39,
+        339,
+        40,
+        264,
+        44
+      ],
+      "latency_ms": 31.6,
+      "generated": "- The sisters mocked Elizabeth’s **dirty, mud‑soaked petticoat** that was six inches deep in mud and the gown that had been let down to hide it (p. 39).",
+      "cited_pages": [
+        39
+      ],
+      "refused": false,
+      "judge": {
+        "faithful": 1,
+        "correct": 0,
+        "reason": "Answer omits the mocked detail about her walking three miles alone, though petticoat claim is supported"
+      }
+    },
+    {
+      "id": "q08",
+      "question": "Who is Mr. Collins's patron, and what position did she give him?",
+      "answer": "Lady Catherine de Bourgh, widow of Sir Lewis de Bourgh; she gave him the rectory (living) of Hunsford.",
+      "pages": [
+        65,
+        73
+      ],
+      "answerable": true,
+      "type": "single",
+      "retrieved_pages": [
+        73,
+        100,
+        78,
+        113,
+        108
+      ],
+      "latency_ms": 29.6,
+      "generated": "- **Patron:** Lady Catherine de Bourgh (p. 73)  \n- **Position she gave him:** The living of Hunsford, i.e., the rectory of Hunsford (p. 73)",
+      "cited_pages": [
+        73
+      ],
+      "refused": false,
+      "judge": {
+        "faithful": 1,
+        "correct": 1,
+        "reason": "Answer matches the context and provides the patron name and the rectory position as in the reference."
+      }
+    },
+    {
+      "id": "q09",
+      "question": "How does Mr. Bennet stop Mary from performing for too long at the Netherfield ball?",
+      "answer": "He tells her 'That will do extremely well, child. You have delighted us long enough.'",
+      "pages": [
+        103
+      ],
+      "answerable": true,
+      "type": "single",
+      "retrieved_pages": [
+        105,
+        332,
+        48,
+        9,
+        12
+      ],
+      "latency_ms": 30.6,
+      "generated": "I don't know based on this document.",
+      "cited_pages": [],
+      "refused": true,
+      "judge": {
+        "faithful": 1,
+        "correct": 0,
+        "reason": "The answer claims ignorance, which is faithful, but it does not provide the reference answer's key fact."
+      }
+    },
+    {
+      "id": "q10",
+      "question": "What does Mr. Bennet tell Elizabeth when her mother insists she must accept Mr. Collins?",
+      "answer": "Her mother will never see her again if she does not marry Mr. Collins, and he will never see her again if she does.",
+      "pages": [
+        115
+      ],
+      "answerable": true,
+      "type": "single",
+      "retrieved_pages": [
+        114,
+        115,
+        113,
+        74,
+        126
+      ],
+      "latency_ms": 26.9,
+      "generated": "- Mr. Bennet tells Elizabeth to **handle the matter herself**:  \n  > “Speak to Lizzy about it yourself. Tell her that you insist upon her marrying him.” (p. 114)",
+      "cited_pages": [
+        114
+      ],
+      "refused": false,
+      "judge": {
+        "faithful": 1,
+        "correct": 0,
+        "reason": "Answer lacks the reference key fact about mother and father never seeing her, but its claim is supported by the provided text."
+      }
+    },
+    {
+      "id": "q11",
+      "question": "Why did Charlotte Lucas agree to marry Mr. Collins?",
+      "answer": "Solely from a wish for an establishment (financial security), not love.",
+      "pages": [
+        124,
+        125
+      ],
+      "answerable": true,
+      "type": "single",
+      "retrieved_pages": [
+        125,
+        128,
+        124,
+        129,
+        115
+      ],
+      "latency_ms": 21.2,
+      "generated": "- Charlotte Lucas accepted Mr. Collins **solely for the security of an establishment** – a marriage that would give her a stable home and financial protection (p. 125).  \n- She viewed marriage as the **only practical provision** for a well‑educated young woman of modest means, regardless of the match’s romantic prospects (p. 125).",
+      "cited_pages": [
+        125
+      ],
+      "refused": false,
+      "judge": {
+        "faithful": 1,
+        "correct": 1,
+        "reason": "Answer statements are directly supported by the cited excerpts and capture the reference's key point about Charlotte marrying for security, not love."
+      }
+    },
+    {
+      "id": "q12",
+      "question": "In which London street do the Gardiners live?",
+      "answer": "Gracechurch Street.",
+      "pages": [
+        142,
+        153
+      ],
+      "answerable": true,
+      "type": "single",
+      "retrieved_pages": [
+        237,
+        236,
+        243,
+        288,
+        140
+      ],
+      "latency_ms": 20.6,
+      "generated": "I don't know based on this document.",
+      "cited_pages": [],
+      "refused": true,
+      "judge": {
+        "faithful": 1,
+        "correct": 0,
+        "reason": "The answer correctly states lack of information, but fails to provide the required street (Gracechurch Street)"
+      }
+    },
+    {
+      "id": "q13",
+      "question": "How is Colonel Fitzwilliam related to Lady Catherine, and what is he like?",
+      "answer": "He is her nephew, the younger son of an earl (Darcy's cousin); about thirty, not handsome but truly gentlemanlike.",
+      "pages": [
+        170
+      ],
+      "answerable": true,
+      "type": "single",
+      "retrieved_pages": [
+        172,
+        180,
+        181,
+        174,
+        184
+      ],
+      "latency_ms": 26.0,
+      "generated": "- **Relation to Lady Catherine**  \n  - Colonel Fitzwilliam is **Lady Catherine’s nephew** (she refers to him as “her nephew” in the text). (p. 172)\n\n- **Character traits**  \n  - He is described as a **pleasant, well‑mannered man** who enjoys the company of others.  \n  - He is **friendly and engaging**, often talking pleasantly about books, music, and travel.  \n  - He is **admired by those around him** and is seen as a good conversational partner. (p. 172, p. 181)",
+      "cited_pages": [
+        172,
+        181
+      ],
+      "refused": false,
+      "judge": {
+        "faithful": 1,
+        "correct": 0,
+        "reason": "Answer correctly states he is Lady Catherine's nephew and pleasant, but omits key reference facts such as being Darcy's cousin/younger son of an earl, his age, and his gentlemanlike nature."
+      }
+    },
+    {
+      "id": "q14",
+      "question": "How did Darcy open his first declaration of love to Elizabeth?",
+      "answer": "'In vain I have struggled. It will not do. My feelings will not be repressed...' telling her how ardently he admires and loves her.",
+      "pages": [
+        189
+      ],
+      "answerable": true,
+      "type": "single",
+      "retrieved_pages": [
+        365,
+        189,
+        30,
+        371,
+        193
+      ],
+      "latency_ms": 21.6,
+      "generated": "- Darcy began by asking about Elizabeth’s health, then after a pause he approached her and said:  \n  **“In vain I have struggled. It will not do. My feelings will not be re‑pressed. You must allow me to tell you how ardently I admire and love you.”** (p. 189)",
+      "cited_pages": [
+        189
+      ],
+      "refused": false,
+      "judge": {
+        "faithful": 1,
+        "correct": 1,
+        "reason": "Answer's statements are all supported by the provided excerpts and includes the key quoted opening."
+      }
+    },
+    {
+      "id": "q15",
+      "question": "What did Wickham receive in exchange for giving up his claim to a church position?",
+      "answer": "Three thousand pounds.",
+      "pages": [
+        199
+      ],
+      "answerable": true,
+      "type": "single",
+      "retrieved_pages": [
+        199,
+        302,
+        312,
+        198,
+        201
+      ],
+      "latency_ms": 25.3,
+      "generated": "- Wickham gave up his claim to a church position and accepted **£3,000** in return (p. 199).",
+      "cited_pages": [
+        199
+      ],
+      "refused": false,
+      "judge": {
+        "faithful": 1,
+        "correct": 1,
+        "reason": "Answer matches context and reference, stating Wickham received £3,000 for relinquishing the church claim."
+      }
+    },
+    {
+      "id": "q16",
+      "question": "Where and at what age did Georgiana Darcy almost elope with Wickham?",
+      "answer": "At Ramsgate, when she was fifteen, helped by Mrs. Younge.",
+      "pages": [
+        200
+      ],
+      "answerable": true,
+      "type": "single",
+      "retrieved_pages": [
+        80,
+        374,
+        309,
+        269,
+        92
+      ],
+      "latency_ms": 25.0,
+      "generated": "I don't know based on this document.",
+      "cited_pages": [],
+      "refused": true,
+      "judge": {
+        "faithful": 1,
+        "correct": 0,
+        "reason": "The answer claims ignorance, which is faithful but does not provide the required facts (Ramsgate, age fifteen)."
+      }
+    },
+    {
+      "id": "q17",
+      "question": "Who invited Lydia to Brighton?",
+      "answer": "Mrs. Forster, the wife of the colonel of the regiment.",
+      "pages": [
+        227
+      ],
+      "answerable": true,
+      "type": "single",
+      "retrieved_pages": [
+        229,
+        227,
+        278,
+        307,
+        289
+      ],
+      "latency_ms": 17.3,
+      "generated": "- Lydia was invited to Brighton by **Mrs. Forster**, the wife of Colonel Forster (p. 229, p. 227).",
+      "cited_pages": [
+        227,
+        229
+      ],
+      "refused": false,
+      "judge": {
+        "faithful": 1,
+        "correct": 1,
+        "reason": "Answer correctly states Mrs. Forster, wife of the colonel, invited Lydia, matching reference and supported by context."
+      }
+    },
+    {
+      "id": "q18",
+      "question": "Why did the Gardiners and Elizabeth end up touring Derbyshire instead of their original destination?",
+      "answer": "Mr. Gardiner's business shortened the trip, so they gave up the Lakes for a shorter tour that went no further north than Derbyshire.",
+      "pages": [
+        235,
+        236
+      ],
+      "answerable": true,
+      "type": "single",
+      "retrieved_pages": [
+        236,
+        237,
+        288,
+        247,
+        376
+      ],
+      "latency_ms": 25.1,
+      "generated": "- The itinerary for the trip was set to **not go farther north than Derbyshire** (p. 236).  \n- Because of this restriction, the Gardiners and Elizabeth spent their time exploring the county’s towns and sights instead of traveling to a farther‑north destination.",
+      "cited_pages": [
+        236
+      ],
+      "refused": false,
+      "judge": {
+        "faithful": 1,
+        "correct": 0,
+        "reason": "Answer states the trip was limited to Derbyshire, which matches the context, but omits the key reason that Mr. Gardiner's business shortened the trip and caused them to give up the Lakes."
+      }
+    },
+    {
+      "id": "q19",
+      "question": "Who shows the visitors around Pemberley and points out Darcy's miniature portrait?",
+      "answer": "Mrs. Reynolds, the housekeeper.",
+      "pages": [
+        240,
+        241
+      ],
+      "answerable": true,
+      "type": "single",
+      "retrieved_pages": [
+        237,
+        244,
+        144,
+        241,
+        254
+      ],
+      "latency_ms": 24.9,
+      "generated": "- **Mrs. Reynolds** – the housekeeper who guides the visitors through Pemberley and points out Mr. Darcy’s miniature portrait (p. 244).",
+      "cited_pages": [
+        244
+      ],
+      "refused": false,
+      "judge": {
+        "faithful": 1,
+        "correct": 1,
+        "reason": "Answer correctly identifies Mrs. Reynolds as the housekeeper who shows visitors and points out the miniature, supported by the excerpts."
+      }
+    },
+    {
+      "id": "q20",
+      "question": "What financial conditions did Mr. Bennet have to agree to so that Wickham would marry Lydia?",
+      "answer": "Settle on Lydia her equal share of the five thousand pounds after his and his wife's deaths, and allow her one hundred pounds a year during his life.",
+      "pages": [
+        292
+      ],
+      "answerable": true,
+      "type": "single",
+      "retrieved_pages": [
+        299,
+        302,
+        298,
+        320,
+        294
+      ],
+      "latency_ms": 27.6,
+      "generated": "- Mr. Bennet agreed to pay **£100 a year** (a small sum that would cover Lydia’s board, pocket allowance and the regular money gifts that passed through her mother’s hands) so that Wickham could marry her.  \n  *(p. 299)*",
+      "cited_pages": [
+        299
+      ],
+      "refused": false,
+      "judge": {
+        "faithful": 1,
+        "correct": 0,
+        "reason": "Answer mentions only the £100 yearly payment, omitting the equal share of the £5,000 inheritance required by the reference."
+      }
+    },
+    {
+      "id": "q21",
+      "question": "What new military post was arranged for Wickham after his marriage?",
+      "answer": "An ensigncy in a regular regiment quartered in the North.",
+      "pages": [
+        302
+      ],
+      "answerable": true,
+      "type": "single",
+      "retrieved_pages": [
+        302,
+        308,
+        313,
+        220,
+        303
+      ],
+      "latency_ms": 23.4,
+      "generated": "- Wickham was promised an **ensigncy in General —‑’s regiment, which was then quartered in the North** (p. 302).",
+      "cited_pages": [
+        302
+      ],
+      "refused": false,
+      "judge": {
+        "faithful": 1,
+        "correct": 1,
+        "reason": "Answer matches the context and includes the key fact of an ensigncy in a regiment quartered in the North."
+      }
+    },
+    {
+      "id": "q22",
+      "question": "Which village's church position does Wickham claim should have been his?",
+      "answer": "Kympton.",
+      "pages": [
+        318
+      ],
+      "answerable": true,
+      "type": "single",
+      "retrieved_pages": [
+        198,
+        302,
+        199,
+        81,
+        304
+      ],
+      "latency_ms": 27.2,
+      "generated": "I don't know based on this document.",
+      "cited_pages": [],
+      "refused": true,
+      "judge": {
+        "faithful": 1,
+        "correct": 0,
+        "reason": "Answer admits ignorance, which is allowed, but misses the key fact Kympton"
+      }
+    },
+    {
+      "id": "q23",
+      "question": "What promise does Lady Catherine demand from Elizabeth when she visits Longbourn, and does Elizabeth give it?",
+      "answer": "That she will never enter into an engagement with Mr. Darcy; Elizabeth refuses ('I will make no promise of the kind').",
+      "pages": [
+        341,
+        346
+      ],
+      "answerable": true,
+      "type": "single",
+      "retrieved_pages": [
+        126,
+        344,
+        107,
+        293,
+        110
+      ],
+      "latency_ms": 31.1,
+      "generated": "- **Lady Catherine’s demand**  \n  - She insists that Elizabeth **promise** that Mr. Darcy has **not** made her an offer of marriage (i.e., that no such proposal exists) (p. 344).\n\n- **Elizabeth’s response**  \n  - Elizabeth does **not** give that promise; she says she has never heard of such an offer (p. 344).",
+      "cited_pages": [
+        344
+      ],
+      "refused": false,
+      "judge": {
+        "faithful": 0,
+        "correct": 0,
+        "reason": "Answer misstates Lady Catherine's demanded promise and is not directly supported by the provided excerpts"
+      }
+    },
+    {
+      "id": "q24",
+      "question": "How does Darcy bring up marriage again during his second proposal?",
+      "answer": "He says if her feelings are still what they were last April she should tell him at once; his affections and wishes are unchanged, but one word from her will silence him forever.",
+      "pages": [
+        355
+      ],
+      "answerable": true,
+      "type": "single",
+      "retrieved_pages": [
+        347,
+        365,
+        359,
+        122,
+        193
+      ],
+      "latency_ms": 24.9,
+      "generated": "I don't know based on this document.",
+      "cited_pages": [],
+      "refused": true,
+      "judge": {
+        "faithful": 1,
+        "correct": 0,
+        "reason": "Answer admits lack of knowledge, which is faithful, but omits the reference answer's key details"
+      }
+    },
+    {
+      "id": "m01",
+      "question": "How does Wickham's account of the church position he was promised differ from Darcy's account in his letter?",
+      "answer": "Wickham says old Mr. Darcy meant the living for him but the son gave it to someone else. Darcy writes that Wickham gave up the claim and took three thousand pounds, then later demanded the living after wasting the money.",
+      "pages": [
+        82,
+        199,
+        200
+      ],
+      "answerable": true,
+      "type": "multi",
+      "retrieved_pages": [
+        199,
+        203,
+        80,
+        313,
+        374
+      ],
+      "latency_ms": 35.1,
+      "generated": "I don't know based on this document.",
+      "cited_pages": [],
+      "refused": true,
+      "judge": {
+        "faithful": 1,
+        "correct": 0,
+        "reason": "Answer says it doesn't know, which is faithful but does not provide the key facts from the reference answer"
+      }
+    },
+    {
+      "id": "m02",
+      "question": "How did Elizabeth find out who really arranged Lydia's marriage, and what did that person do?",
+      "answer": "Lydia let slip that Darcy was at the wedding. Mrs. Gardiner's letter explained that Darcy tracked the couple down through Mrs. Younge in London, paid Wickham's debts, bought his commission and arranged the marriage, letting Mr. Gardiner take the credit.",
+      "pages": [
+        309,
+        312,
+        313,
+        314
+      ],
+      "answerable": true,
+      "type": "multi",
+      "retrieved_pages": [
+        272,
+        376,
+        279,
+        220,
+        227
+      ],
+      "latency_ms": 30.6,
+      "generated": "I don't know based on this document.",
+      "cited_pages": [],
+      "refused": true,
+      "judge": {
+        "faithful": 0,
+        "correct": 0,
+        "reason": "Answer claims ignorance despite context providing the answer, so not faithful or correct."
+      }
+    },
+    {
+      "id": "m03",
+      "question": "Compare Elizabeth's response to Darcy's first proposal with her response to his second.",
+      "answer": "She angrily refuses the first, at Hunsford. At the second, after he says his feelings are unchanged, she tells him her feelings have changed completely and accepts him.",
+      "pages": [
+        189,
+        355
+      ],
+      "answerable": true,
+      "type": "multi",
+      "retrieved_pages": [
+        189,
+        365,
+        359,
+        30,
+        325
+      ],
+      "latency_ms": 29.2,
+      "generated": "I don't know based on this document.",
+      "cited_pages": [],
+      "refused": true,
+      "judge": {
+        "faithful": 1,
+        "correct": 0,
+        "reason": "Answer admits ignorance, so no false claims, but misses key facts"
+      }
+    },
+    {
+      "id": "m04",
+      "question": "What did Lady Catherine try to achieve by visiting Elizabeth, and what effect did it actually have on Darcy?",
+      "answer": "She tried to make Elizabeth promise never to marry Darcy. When Darcy heard Elizabeth had refused to promise, it taught him to hope, which led to his second proposal.",
+      "pages": [
+        346,
+        356
+      ],
+      "answerable": true,
+      "type": "multi",
+      "retrieved_pages": [
+        364,
+        371,
+        375,
+        255,
+        210
+      ],
+      "latency_ms": 32.0,
+      "generated": "I don't know based on this document.",
+      "cited_pages": [],
+      "refused": true,
+      "judge": {
+        "faithful": 1,
+        "correct": 0,
+        "reason": "The answer claims ignorance, which is faithful but does not provide the key facts from the reference answer"
+      }
+    },
+    {
+      "id": "m05",
+      "question": "Who will inherit the Bennet estate, and why does this make Mr. Collins's visit important to the family?",
+      "answer": "The estate is entailed on male heirs, so it passes to Mr. Collins, a distant cousin. He visits meaning to make amends by marrying one of the Bennet daughters.",
+      "pages": [
+        32,
+        65,
+        66,
+        73
+      ],
+      "answerable": true,
+      "type": "multi",
+      "retrieved_pages": [
+        74,
+        73,
+        133,
+        78,
+        140
+      ],
+      "latency_ms": 34.3,
+      "generated": "- **Who will inherit the Bennet estate?**  \n  - The estate is entailed to **Mr. Collins** (the entail is mentioned in the discussion between Mrs. Bennet and Mr. Bennet, where Mrs. Bennet complains that the estate will go to Mr. Collins) (p. 133).\n\n- **Why does this make Mr. Collins’s visit important to the family?**  \n  - Because the family’s future financial security and the fate of their home depend on the entail.  \n  - Mr. Collins’s presence allows the Bennets to confront the reality of the inheritance, discuss the implications, and seek reassurance or alternatives (the conversation about the entail shows the family’s anxiety and the need for Mr. Collins to explain or negotiate) (p. 133).",
+      "cited_pages": [
+        133
+      ],
+      "refused": false,
+      "judge": {
+        "faithful": 0,
+        "correct": 0,
+        "reason": "Answer includes unsupported inference about the purpose of Collins's visit and omits the key fact that he visits to marry a Bennet daughter"
+      }
+    },
+    {
+      "id": "u01",
+      "question": "What is Mr. Bennet's first name?",
+      "answer": "",
+      "pages": [],
+      "answerable": false,
+      "type": "unanswerable",
+      "retrieved_pages": [
+        74,
+        338,
+        298,
+        12,
+        32
+      ],
+      "latency_ms": 24.3,
+      "generated": "I don't know based on this document.",
+      "cited_pages": [],
+      "refused": true
+    },
+    {
+      "id": "u02",
+      "question": "In what year does the story take place?",
+      "answer": "",
+      "pages": [],
+      "answerable": false,
+      "type": "unanswerable",
+      "retrieved_pages": [
+        7,
+        160,
+        4,
+        129,
+        78
+      ],
+      "latency_ms": 20.7,
+      "generated": "I don't know based on this document.",
+      "cited_pages": [],
+      "refused": true
+    },
+    {
+      "id": "u03",
+      "question": "How many children do Elizabeth and Darcy have after they marry?",
+      "answer": "",
+      "pages": [],
+      "answerable": false,
+      "type": "unanswerable",
+      "retrieved_pages": [
+        371,
+        367,
+        254,
+        365,
+        62
+      ],
+      "latency_ms": 21.6,
+      "generated": "I don't know based on this document.",
+      "cited_pages": [],
+      "refused": true
+    },
+    {
+      "id": "u04",
+      "question": "What is the name of Mr. Darcy's horse?",
+      "answer": "",
+      "pages": [],
+      "answerable": false,
+      "type": "unanswerable",
+      "retrieved_pages": [
+        84,
+        80,
+        170,
+        144,
+        15
+      ],
+      "latency_ms": 24.0,
+      "generated": "I don't know based on this document.",
+      "cited_pages": [],
+      "refused": true
+    },
+    {
+      "id": "u05",
+      "question": "How many people live in the town of Meryton?",
+      "answer": "",
+      "pages": [],
+      "answerable": false,
+      "type": "unanswerable",
+      "retrieved_pages": [
+        32,
+        226,
+        22,
+        236,
+        340
+      ],
+      "latency_ms": 24.9,
+      "generated": "I don't know based on this document.",
+      "cited_pages": [],
+      "refused": true
+    }
+  ]
+}
