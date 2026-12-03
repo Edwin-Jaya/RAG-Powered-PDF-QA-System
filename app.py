@@ -1,11 +1,19 @@
+import io
 import time
 import uuid
+from pathlib import Path
 
 import pandas as pd
 import streamlit as st
 
 from configs.settings import (
-    COLLECTION_NAME, EMBED_MODEL, LLM_API, LLM_MODEL, MAX_PDF_MB, QDRANT_URL, TOP_K,
+    COLLECTION_NAME,
+    EMBED_MODEL,
+    LLM_API,
+    LLM_MODEL,
+    MAX_PDF_MB,
+    QDRANT_URL,
+    TOP_K,
 )
 from services.chunker import chunk_pages
 from services.embeddings import embed_texts
@@ -29,9 +37,19 @@ ss = st.session_state
 if "qdrant" not in ss:
     ss.qdrant = get_qdrant_client()
     ss.collection = f"{COLLECTION_NAME}_{uuid.uuid4().hex[:8]}"
-    ss.file_id = None      # which upload is currently indexed
-    ss.doc = None          # {"name", "pages", "chunks", "vectors", "log"}
+    ss.upload_id = None    # last upload seen, to detect a new/removed file
+    ss.doc = None          # {"name", "source", "pages", "chunks", "vectors", "log"}
     ss.messages = []       # [{"role", "content", "trace"?}]
+
+
+SAMPLE_PDF = Path(__file__).parent / "samples" / "aetheris_spec.pdf"
+# (question, hint shown on the button)
+SAMPLE_QUESTIONS = [
+    ("What triggers Limp-Home Telemetry Mode?", "single fact"),
+    ("What happens if turbidity exceeds 18 NTU during Phase 3 while the battery is below 14%?", "combines 2 rules"),
+    ("How long must auditors be able to reconstruct the sensor timeline?", "single fact"),
+    ("What is the capital of France?", "not in the PDF → should refuse"),
+]
 
 
 # ---------- helpers ----------
@@ -51,14 +69,15 @@ def pipeline_diagram(indexed: bool, answered: bool) -> str:
     query_nodes = [("q", "💬 Question"), ("qembed", "Embed\\nquestion"),
                    ("search", "Find similar\\nchunks"), ("prompt", "Build prompt\\n+ context"),
                    ("llm", "🤖 LLM"), ("answer", "Answer +\\npage citations")]
+    cluster_style = 'fontname=Helvetica; fontcolor="#64748b"; color="#94a3b8";'
     lines = [
         "digraph { rankdir=LR; bgcolor=transparent; nodesep=0.25;",
         'node [shape=box, style="rounded,filled", fontname=Helvetica, fontsize=11, color="#64748b"];',
         'edge [color="#64748b"];',
-        'subgraph cluster_i { label="① Indexing (once per PDF)"; fontname=Helvetica; fontcolor="#64748b"; color="#94a3b8";',
+        f'subgraph cluster_i {{ label="① Indexing (once per PDF)"; {cluster_style}',
         *[node(n, lbl, indexed) for n, lbl in index_nodes],
         " -> ".join(n for n, _ in index_nodes), "}",
-        'subgraph cluster_q { label="② Answering (every question)"; fontname=Helvetica; fontcolor="#64748b"; color="#94a3b8";',
+        f'subgraph cluster_q {{ label="② Answering (every question)"; {cluster_style}',
         *[node(n, lbl, answered) for n, lbl in query_nodes],
         " -> ".join(n for n, _ in query_nodes), "}",
         'store -> search [style=dashed, label=" top-k", fontsize=9, fontcolor="#64748b"]; }',
@@ -117,7 +136,8 @@ def ingest(uploaded) -> dict:
         t0 = time.perf_counter()
         st.write(f"🧠 **Embed** · turning {len(chunks)} chunks into vectors")
         vectors = embed_texts([f"search_document: {c['text']}" for c in chunks])
-        log.append({"Step": "🧠 Embed", "Result": f"{len(vectors)} × {len(vectors[0])}-dim vectors", "ms": ms_since(t0)})
+        dims = len(vectors[0])
+        log.append({"Step": "🧠 Embed", "Result": f"{len(vectors)} × {dims}-dim vectors", "ms": ms_since(t0)})
 
         t0 = time.perf_counter()
         st.write("💾 **Store** · saving vectors in Qdrant")
@@ -134,6 +154,10 @@ def ingest(uploaded) -> dict:
 with st.sidebar:
     st.header("📄 Document")
     uploaded = st.file_uploader("Upload a PDF", type=["pdf"], help=f"Max {MAX_PDF_MB} MB, text-based PDFs")
+    use_sample = SAMPLE_PDF.exists() and st.button(
+        "✨ No PDF? Try a sample", width="stretch",
+        help="A 5-page synthetic technical spec (fictional, so answers must come from the PDF).",
+    )
     st.header("⚙️ Retrieval")
     top_k = st.slider("Chunks sent to the LLM (top-k)", 1, 10, TOP_K,
                       help="More chunks = more context, but slower and noisier answers.")
@@ -148,21 +172,33 @@ with st.sidebar:
     )
 
 
-# ---------- indexing: run when a new file is uploaded ----------
-if uploaded is None:
-    ss.file_id, ss.doc, ss.messages = None, None, []
-elif uploaded.file_id != ss.file_id:
+# ---------- indexing: on sample click, new upload, or removed upload ----------
+def load(file, source: str):
+    ss.doc, ss.messages = None, []
+    try:
+        ss.doc = ingest(file) | {"source": source}
+    except NoTextInPDFError as e:
+        st.warning(f"📄 {e}")
+    except Exception as e:
+        st.error(f"⚠️ Error processing PDF: {e}")
+
+
+upload_id = uploaded.file_id if uploaded else None
+upload_changed = upload_id != ss.upload_id
+ss.upload_id = upload_id  # handled now, even if it fails, so a bad file isn't re-processed on every click
+
+if use_sample:
+    sample = io.BytesIO(SAMPLE_PDF.read_bytes())
+    sample.name = SAMPLE_PDF.name
+    load(sample, "sample")
+elif upload_changed and uploaded is None:
+    if ss.doc and ss.doc["source"] == "upload":  # user removed their file
+        ss.doc, ss.messages = None, []
+elif upload_changed:
     if uploaded.size > MAX_PDF_MB * 1024 * 1024:
         st.sidebar.error(f"File is {uploaded.size / 1e6:.1f} MB. Max is {MAX_PDF_MB} MB.")
     else:
-        # mark as handled even if it fails, so a bad file isn't re-processed on every click
-        ss.file_id, ss.doc, ss.messages = uploaded.file_id, None, []
-        try:
-            ss.doc = ingest(uploaded)
-        except NoTextInPDFError as e:
-            st.warning(f"📄 {e}")
-        except Exception as e:
-            st.error(f"⚠️ Error processing PDF: {e}")
+        load(uploaded, "upload")
 
 
 # ---------- header + pipeline map ----------
@@ -172,7 +208,8 @@ st.graphviz_chart(pipeline_diagram(indexed=ss.doc is not None, answered=bool(ss.
                   width="stretch")
 
 if ss.doc is None:
-    st.info("👈 Upload a PDF in the sidebar to start. The pipeline above lights up as each stage runs.")
+    st.info("👈 Upload a PDF, or click **Try a sample** in the sidebar. "
+            "The pipeline above lights up as each stage runs.")
     st.stop()
 
 chat_tab, inside_tab = st.tabs(["💬 Chat", "🔬 Inside the pipeline"])
@@ -220,7 +257,18 @@ with chat_tab:
             if msg.get("trace"):
                 show_trace(msg["trace"])
 
-query = st.chat_input(f"Ask a question about {ss.doc['name']}…")
+    suggested = None
+    if ss.doc["source"] == "sample" and not ss.messages:
+        box = st.empty()
+        with box.container():
+            st.markdown("**Try one of these questions:**")
+            for question, hint in SAMPLE_QUESTIONS:
+                if st.button(f"{question}  ·  _{hint}_", key=question):
+                    suggested = question
+        if suggested:
+            box.empty()
+
+query = st.chat_input(f"Ask a question about {ss.doc['name']}…") or suggested
 
 if query:
     with chat_tab:

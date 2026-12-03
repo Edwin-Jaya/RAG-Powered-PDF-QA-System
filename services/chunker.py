@@ -1,4 +1,5 @@
-from configs.settings import CHUNK_SIZE, CHUNK_OVERLAP
+from configs.settings import CHUNK_OVERLAP, CHUNK_SIZE
+
 
 def chunk_text(text: str, chunk_size: int = CHUNK_SIZE, overlap: int = CHUNK_OVERLAP) -> list[str]:
     if overlap >= chunk_size:

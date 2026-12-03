@@ -4,8 +4,8 @@ from collections.abc import Iterator
 import groq
 from groq import Groq
 
-from configs.settings import LLM_MODEL, require_llm_api
 from configs.prompts import SYSTEM_PROMPT
+from configs.settings import LLM_MODEL, require_llm_api
 
 logger = logging.getLogger(__name__)
 

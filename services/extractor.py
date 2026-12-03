@@ -1,4 +1,10 @@
+import logging
+
 import pdfplumber
+
+# pdfminer logs harmless font warnings (e.g. "Could get FontBBox") for many PDFs
+logging.getLogger("pdfminer").setLevel(logging.ERROR)
+
 
 class NoTextInPDFError(ValueError):
     """PDF has no extractable text (likely scanned images)."""

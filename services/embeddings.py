@@ -1,7 +1,17 @@
-from configs.settings import EMBED_MODEL
 from fastembed import TextEmbedding
 
-client = TextEmbedding(model_name=EMBED_MODEL) 
+from configs.settings import EMBED_MODEL
 
-def embed_texts(text:list[str]) -> list[list[float]]:
-    return [vec.tolist() for vec in client.embed(text)]
+_model: TextEmbedding | None = None
+
+
+def get_model() -> TextEmbedding:
+    """Load the embedding model on first use (downloads it the first time)."""
+    global _model
+    if _model is None:
+        _model = TextEmbedding(model_name=EMBED_MODEL)
+    return _model
+
+
+def embed_texts(texts: list[str]) -> list[list[float]]:
+    return [vec.tolist() for vec in get_model().embed(texts)]
